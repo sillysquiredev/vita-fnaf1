@@ -5,6 +5,8 @@
 
 using namespace Game;
 
+static SDL_FRect RECT_LOADER = {.x = 856.0 / 960, .y = -500.0 / 544, .w = 64.0 / 960, .h = 64.0 / 544};
+
 States::NightLoader::NightLoader(StateManager& sm, int night) : IState::IState(sm)
 {
     AudioManager::stop_all_tracks();
@@ -14,7 +16,7 @@ States::NightLoader::NightLoader(StateManager& sm, int night) : IState::IState(s
     this->t_blip = AssetManager::get<TextureArray>("t_blip");
 
     this->tx_loader = AssetManager::get<Texture>("t_loader");
-    this->spr_loader.refresh_from_rect(SDL_FRect{.x = 856.0 / 960, .y = -500.0 / 544, .w = 64.0 / 960, .h = 64.0 / 544});
+    this->spr_loader.refresh_from_rect(RECT_LOADER);
 
     this->t_night[0] = std::make_unique<MTSDF::Text>(this->f_lcdsolid, "12:00 AM");
     this->t_night[0]->x = 0;

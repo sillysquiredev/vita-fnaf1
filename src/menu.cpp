@@ -1,6 +1,7 @@
 #include "menu.hpp"
 
 #include "appdata.hpp"
+#include "nex/gl/assets/texture.hpp"
 
 using namespace Game;
 
@@ -18,10 +19,8 @@ using namespace Game;
 #define PLATFORM "GENERIC"
 #endif
 
-States::Menu::Menu(StateManager& sm) : IState::IState(sm)
+States::Menu::Menu(StateManager& sm) : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_selector(appdata)
 {
-    auto userdata = std::any_cast<std::shared_ptr<AppData>>(this->state_manager.userdata);
-
     sm.states.erase(sm.states.begin());
 
     this->f_consolas = AssetManager::get<MTSDF::Font>("f_consolas");
@@ -50,18 +49,9 @@ States::Menu::Menu(StateManager& sm) : IState::IState(sm)
     this->t_texts[2]->o_x = -1;
     this->t_texts[2]->o_y = 1;
 
-    // TODO: show this only on the first play.
-    this->t_demo = std::make_unique<MTSDF::Text>(this->f_consolas, "Demo");
-    this->t_demo->x = -700 / 960.0;
-    this->t_demo->y = 100 / 544.0;
-    this->t_demo->s = 79 / 544.0;
-    this->t_demo->s_x = 0.5;
-
     this->a_darkness_music->play_track();
     this->a_static2->play_track();
     this->a_blip3->play_track();
-
-    this->o_selector.o_cursor = userdata->o_cursor;
 
 #ifdef __DEBUG__
     SDL_Log("[TRCE] Loaded Menu state.\n");
@@ -77,16 +67,19 @@ void States::Menu::draw(int w, int h)
     this->o_selector.draw();
     for (auto index = 0; index < 3; index++) this->t_texts[index]->draw();
 
-    this->t_demo->draw();
+    if (!this->updates_disabled)
+        this->appdata.o_cursor.draw(*Texture::default_shader);
 }
 
 void States::Menu::update(double dt)
 {
-    if (updates_disabled)
+    if (this->updates_disabled)
     {
         AudioManager::stop_all_tracks();
         return;
     }
+
+    this->appdata.o_cursor.update();
 
     if (!this->a_darkness_music->is_playing_track())
         this->a_darkness_music->play_track();

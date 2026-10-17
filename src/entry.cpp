@@ -2,6 +2,7 @@
 
 #include "appdata.hpp"
 #include "main.hpp"
+#include "objects/cursor.hpp"
 
 #include <SDL3/SDL_main.h>
 
@@ -41,7 +42,7 @@ bool main_loop(double time, void* userData)
     status->states.draw(status->window.w, status->window.h);
     status->window.swap();
 
-    SDL_Event event;
+    static SDL_Event event;
     while (SDL_PollEvent(&event))
     {
         InputManager::handle_event(event);
@@ -51,6 +52,7 @@ bool main_loop(double time, void* userData)
             case SDL_EVENT_WINDOW_RESIZED:
                 status->window.w = event.window.data1;
                 status->window.h = event.window.data2;
+                status->states.send(event);
                 break;
 
             case SDL_EVENT_QUIT:
@@ -62,6 +64,7 @@ bool main_loop(double time, void* userData)
                 {
                     case SDLK_F11:
                         status->window.set_fullscreen(!status->window.fullscreen);
+                        status->states.send(event);
                         break;
 
                     default:
@@ -76,6 +79,8 @@ bool main_loop(double time, void* userData)
         }
     }
 
+    // TODO: not really accurate and can cause problems, I should implement an actual spin-locker
+    // or smth as the step rate might be off.
     SDL_DelayNS(SDL_SECONDS_TO_NS(timer_rate - status->timer));
 
     return true;
@@ -86,17 +91,18 @@ int main(int argc, char* argv[])
     UNUSED(argc);
     UNUSED(argv);
 
-    SDL_Log("%s[INFO] App initialization complete.%s\n", TTY_BLUE, TTY_RESET);
-    // TODO: figure out why the Vita doesn't allocate the heaps unless I do this.
-
     AppState status;
     status.window.use();
     status.window.vsync(true);
-    status.states.userdata = std::make_shared<AppData>(AppData{});
-#if !defined(__psp2__)
+
+    static Texture tx_cursor = Texture(TextureConfig{
+        .path = "assets/images/cursor.png",
+    });
+    status.states.set_userdata<VitaFNAF1Data>({.o_cursor = Game::Objects::Cursor(tx_cursor, 8, 3)});
     SDL_HideCursor();
-#endif
+
     PUSH_STATE(status.states, Game::States::Main);
     RUN_MAIN_LOOP(main_loop, &status);
+
     return EXIT_SUCCESS;
 }

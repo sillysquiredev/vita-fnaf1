@@ -2,7 +2,8 @@
 
 #include "objects/cursor.hpp"
 
-struct AppData
+struct VitaFNAF1Data
 {
-    std::shared_ptr<Game::Objects::Cursor> o_cursor;
+    int night = 1;
+    Game::Objects::Cursor o_cursor;
 };

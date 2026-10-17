@@ -40,12 +40,11 @@ namespace Game::Objects
 
     struct Cursor
     {
-        CursorType type;
-        std::shared_ptr<Texture> tx_cursor;
+        CursorType type = CursorType::CURSOR_NORMAL;
+        Texture& tx_cursor;
         SpriteAtlas spr_cursor;
-        bool visible = true;
 
-        Cursor(std::shared_ptr<Texture>, size_t, size_t);
+        Cursor(Texture&, size_t, size_t);
         void update(void);
         void draw(Shader&);
     };

@@ -1,15 +1,14 @@
 #include "main.hpp"
 
-#include "appdata.hpp"
 #include "assets/main.hpp"
 #include "menu.hpp"
 
 using namespace Game;
 
+static SDL_FRect loader_rect = SDL_FRect{.x = 856.0 / 960, .y = -500.0 / 544, .w = 64.0 / 960, .h = 64.0 / 544};
+
 States::Main::Main(StateManager& sm) : IState::IState(sm)
 {
-    auto userdata = std::any_cast<std::shared_ptr<AppData>>(this->state_manager.userdata);
-
     this->f_tahoma = AssetManager::ensure_loaded<MTSDF::Font>("f_tahoma", "assets/images/fonts/tahoma.sdf.png", "assets/images/fonts/tahoma.csv");
 
     this->t_warning[0] = std::make_unique<MTSDF::Text>(f_tahoma, "WARNING!");
@@ -29,18 +28,13 @@ States::Main::Main(StateManager& sm) : IState::IState(sm)
         this->t_warning[index]->s_x = 0.6;
     }
 
-    // clang-format off
     this->tx_loader = AssetManager::ensure_loaded<Texture>("t_loader", TextureConfig{
-        .path = "assets/images/misc/LITTLE_CLOCK.png",
-        .min_filter = GL_LINEAR,
-        .mag_filter = GL_LINEAR,
-    });
-    userdata->o_cursor = std::make_shared<Objects::Cursor>(std::make_shared<Texture>(
-        TextureConfig{.path = "assets/images/cursor.png",}
-    ), 8, 3);
-    // clang-format on
+                                                                           .path = "assets/images/misc/spinner.png",
+                                                                           .min_filter = GL_LINEAR,
+                                                                           .mag_filter = GL_LINEAR,
+                                                                       });
 
-    this->spr_loader.refresh_from_rect(SDL_FRect{.x = 856.0 / 960, .y = -500.0 / 544, .w = 64.0 / 960, .h = 64.0 / 544});
+    this->spr_loader.refresh_from_rect(loader_rect);
 
     queue_assets(&this->loaded_count);
 

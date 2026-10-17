@@ -2,10 +2,11 @@
 
 #include "newspaper.hpp"
 #include "nightloader.hpp"
+#include "objects/cursor.hpp"
 
 using namespace Game::Objects::Menu;
 
-Manager::Manager()
+Manager::Manager(VitaFNAF1Data& appdata) : appdata(appdata)
 {
     this->a_blip3 = AssetManager::get<Audio>("a_blip3");
     this->f_consolas = AssetManager::get<MTSDF::Font>("f_consolas");
@@ -41,7 +42,7 @@ Manager::Manager()
     this->t_night_count->s_x = 0.6;
 }
 
-void Manager::update()
+void Manager::update(void)
 {
     auto set_index = [this](size_t index)
     {
@@ -56,15 +57,14 @@ void Manager::update()
         const SDL_FRect text_box = this->t_texts[index]->get_bounding_box();
         if (SDL_PointInRectFloat(&mouse, &text_box))
         {
+            this->appdata.o_cursor.type = CursorType::CURSOR_HIGHLIGHT;
             set_index(index + 1);
             break;
         }
     }
-
-    this->o_cursor->update();
 }
 
-void Manager::draw()
+void Manager::draw(void)
 {
     if (this->current > 0)
     {
@@ -76,9 +76,6 @@ void Manager::draw()
         this->t_night->draw(), this->t_night_count->draw();
 
     for (auto index = 0; index < TEXT_COUNT; index++) this->t_texts[index]->draw();
-
-    Texture::default_shader->use();
-    this->o_cursor->draw(*Texture::default_shader);
 }
 
 void Manager::event(SDL_Event& event, StateManager& sm)

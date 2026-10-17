@@ -1,6 +1,5 @@
 #include "newspaper.hpp"
 
-#include "appdata.hpp"
 #include "menu.hpp"
 #include "nightloader.hpp"
 
@@ -41,9 +40,6 @@ void States::Newspaper::load_night()
 
 void States::Newspaper::update(double dt)
 {
-    auto userdata = std::any_cast<std::shared_ptr<AppData>>(this->state_manager.userdata);
-    userdata->o_cursor->visible = false;
-
     float& alpha = this->spr_newspaper.color.a;
 
     switch (this->state)

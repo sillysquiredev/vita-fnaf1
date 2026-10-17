@@ -1,6 +1,5 @@
 #pragma once
 
-#include <GLES2/gl2.h>
 #include <nex.hpp>
 
 using namespace NEX::Prefabs;
@@ -47,12 +46,17 @@ inline void queue_assets(uint8_t* count)
 
     (*count)++;
     AssetManager::queue<Texture>("t_newspaper",
-        TextureConfig{.path = "assets/images/misc/NEWSPAPER.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
+        TextureConfig{.path = "assets/images/misc/newspaper.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
     );
 
     (*count)++;
     AssetManager::queue<Shader>("s_menu_background",
-        "assets/shaders/menu/background.vert", "assets/shaders/menu/background.frag"
+        "assets/shaders/texture_default.vert", "assets/shaders/menu/background.frag"
+    );
+
+    (*count)++;
+    AssetManager::queue<Shader>("s_grid_texture",
+        "assets/shaders/texture_default.vert", "assets/shaders/grid_texture.frag"
     );
 
     (*count)++;

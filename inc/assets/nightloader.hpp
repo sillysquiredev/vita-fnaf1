@@ -41,7 +41,7 @@ inline void queue_assets(uint8_t* count, int night)
 
     (*count)++;
     AssetManager::queue<Shader>("s_night_usage",
-        "assets/shaders/night/usage.vert", "assets/shaders/night/usage.frag"
+        "assets/shaders/texture_default.vert", "assets/shaders/night/usage.frag"
     );
 
     (*count)++;
@@ -61,20 +61,18 @@ inline void queue_assets(uint8_t* count, int night)
     });
 
     (*count)++;
-    AssetManager::queue<TextureArray>("t_fan", std::vector<TextureConfig>{
-        TextureConfig{.path = "assets/images/night/fan/1.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
-        TextureConfig{.path = "assets/images/night/fan/2.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
-        TextureConfig{.path = "assets/images/night/fan/3.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
-    });
+    AssetManager::queue<Texture>("tx_fan",
+        TextureConfig{.path = "assets/images/night/fan.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
+    );
 
     (*count)++;
     AssetManager::queue<Texture>("t_mute_call",
-        TextureConfig{.path = "assets/images/night/MUTE_CALL_BUTTON.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
+        TextureConfig{.path = "assets/images/night/mute.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
     );
 
     (*count)++;
     AssetManager::queue<Texture>("t_camera_flip",
-        TextureConfig{.path = "assets/images/night/FLIP.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
+        TextureConfig{.path = "assets/images/night/flip.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR}
     );
 
     (*count)++;
@@ -84,12 +82,12 @@ inline void queue_assets(uint8_t* count, int night)
 
     (*count)++;
     AssetManager::queue<Audio>("a_freddy_nose",
-        "assets/audio/night/freddy_nose.mp3", true
+        "assets/audio/night/nose.mp3", true
     );
 
     (*count)++;
-    AssetManager::queue<Audio>("a_office_buzz",
-        "assets/audio/night/Buzz_Fan_Florescent2.mp3", true
+    AssetManager::queue<Audio>("a_fan",
+        "assets/audio/night/fan.mp3", true
     );
     // clang-format on
 }

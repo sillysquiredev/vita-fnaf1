@@ -2,25 +2,17 @@
 
 using namespace Game::Objects;
 
-Cursor::Cursor(std::shared_ptr<Texture> texture, size_t w, size_t h)
-{
-    this->type = CursorType::CURSOR_NORMAL;
-    this->tx_cursor = texture;
-    this->spr_cursor = SpriteAtlas(w, h);
-}
+Cursor::Cursor(Texture& texture, size_t w, size_t h) : tx_cursor(texture), spr_cursor(w, h) {}
 
 void Cursor::update(void)
 { this->type = CursorType::CURSOR_NORMAL; }
 
 void Cursor::draw(Shader& shader)
 {
-    if(!this->visible)
-        return;
-
     const auto mouse_pos = InputManager::get_mouse_data().get_coords_normalized();
     this->spr_cursor.push_sprite(this->type, SDL_FRect{.x = mouse_pos.x, .y = mouse_pos.y, .w = 64.0 / 960, .h = -64.0 / 544});
 
     shader.set_uniform("u_texture", 0);
-    this->tx_cursor->activate(GL_TEXTURE0);
+    this->tx_cursor.activate(GL_TEXTURE0);
     this->spr_cursor.draw(shader);
 }

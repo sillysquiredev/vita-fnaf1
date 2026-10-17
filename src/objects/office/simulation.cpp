@@ -5,6 +5,8 @@
 
 using namespace Game::Objects::Office;
 
+static SDL_FRect usage_rect = {.x = -750.0 / 960, .y = -490.0 / 544, .w = 160.0 / 960, .h = 60.0 / 544};
+
 Simulation::Simulation(int night)
 {
     if (night < 7)
@@ -46,7 +48,7 @@ Simulation::Simulation(int night)
 
     this->tx_usage = AssetManager::get<Texture>("tx_usage");
     this->s_usage = AssetManager::get<Shader>("s_night_usage");
-    this->spr_usage.refresh_from_rect(SDL_FRect{.x = -750.0 / 960, .y = -490.0 / 544, .w = 160.0 / 960, .h = 60.0 / 544});
+    this->spr_usage.refresh_from_rect(usage_rect);
 }
 
 void Simulation::advance_hour(void)
