@@ -36,7 +36,14 @@ namespace Game::Objects::Menu
 
         bool blip_show = false;
 
-        Timer timers[TIMER_COUNT] = {Timer(30.0 / 100), Timer(1.0 / 7), Timer(8.0 / 100), Timer(8.0 / 100), Timer(1.0 / 50), Timer(9.0 / 100)};
+        Timer timers[TIMER_COUNT] = {
+            Timer(30.0 / 100),
+            Timer(1.0 / 7),
+            Timer(8.0 / 100),
+            Timer(8.0 / 100),
+            Timer(1.0 / 50),
+            Timer(9.0 / 100),
+        };
 
         constexpr static double u_bar_width = 1.0 / 544 * 25;
         double u_bar_offset = -u_bar_width;

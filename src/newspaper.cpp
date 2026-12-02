@@ -12,10 +12,6 @@ States::Newspaper::Newspaper(StateManager& sm) : IState::IState(sm)
 
     this->tx_newspaper = AssetManager::get<Texture>("t_newspaper");
     this->spr_newspaper.color.a = 0;
-
-#ifdef __DEBUG__
-    SDL_Log("[TRCE] Loaded Newspaper state.\n");
-#endif
 }
 
 void States::Newspaper::draw(int w, int h)

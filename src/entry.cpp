@@ -79,8 +79,8 @@ bool main_loop(double time, void* userData)
         }
     }
 
-    // TODO: not really accurate and can cause problems, I should implement an actual spin-locker
-    // or smth as the step rate might be off.
+    // TODO: not really accurate and can cause problems, I should implement an
+    // actual spin-locker or smth as the step rate might be off.
     SDL_DelayNS(SDL_SECONDS_TO_NS(timer_rate - status->timer));
 
     return true;

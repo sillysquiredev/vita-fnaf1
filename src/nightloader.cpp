@@ -47,10 +47,6 @@ States::NightLoader::NightLoader(StateManager& sm, int night) : IState::IState(s
     AssetManager::get<Audio>("a_blip3")->play_track();
 
     this->night = night;
-
-#ifdef __DEBUG__
-    SDL_Log("[TRCE] Loaded Nightloader state.\n");
-#endif
 }
 
 void States::NightLoader::draw(int w, int h)

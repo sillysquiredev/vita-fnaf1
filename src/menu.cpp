@@ -19,43 +19,41 @@ using namespace Game;
 #define PLATFORM "GENERIC"
 #endif
 
-States::Menu::Menu(StateManager& sm) : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_selector(appdata)
+States::Menu::Menu(StateManager& sm)
+    : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()),
+      f_consolas(AssetManager::get<MTSDF::Font>("f_consolas")),
+      t_texts{MTSDF::Text(this->f_consolas, "Five\nNights\nat\nFreddy's"),
+          MTSDF::Text(this->f_consolas, VERSION PLATFORM),
+          MTSDF::Text(this->f_consolas, (char*)u8"\u00A92014 Scott Cawthon")},
+      o_selector(appdata)
 {
     sm.states.erase(sm.states.begin());
 
-    this->f_consolas = AssetManager::get<MTSDF::Font>("f_consolas");
     this->a_static2 = AssetManager::get<Audio>("a_static2");
     this->a_darkness_music = AssetManager::get<Audio>("a_darkness_music");
     this->a_blip3 = AssetManager::get<Audio>("a_blip3");
 
-    this->t_texts[0] = std::make_unique<MTSDF::Text>(this->f_consolas, "Five\nNights\nat\nFreddy's");
-    this->t_texts[0]->x = -700 / 960.0;
-    this->t_texts[0]->y = 420 / 544.0;
-    this->t_texts[0]->s = 79 / 544.0;
-    this->t_texts[0]->s_x = 0.5;
+    this->t_texts[0].x = -700 / 960.0;
+    this->t_texts[0].y = 420 / 544.0;
+    this->t_texts[0].s = 79 / 544.0;
+    this->t_texts[0].s_x = 0.5;
 
-    this->t_texts[1] = std::make_unique<MTSDF::Text>(this->f_consolas, VERSION PLATFORM);
-    this->t_texts[1]->x = -945 / 960.0;
-    this->t_texts[1]->y = -1;
-    this->t_texts[1]->s = 40 / 544.0;
-    this->t_texts[1]->s_x = 0.6;
-    this->t_texts[1]->o_y = 1;
+    this->t_texts[1].x = -945 / 960.0;
+    this->t_texts[1].y = -1;
+    this->t_texts[1].s = 40 / 544.0;
+    this->t_texts[1].s_x = 0.6;
+    this->t_texts[1].o_y = 1;
 
-    this->t_texts[2] = std::make_unique<MTSDF::Text>(this->f_consolas, (char*)u8"\u00A92014 Scott Cawthon");
-    this->t_texts[2]->x = 945 / 960.0;
-    this->t_texts[2]->y = -1;
-    this->t_texts[2]->s = 40 / 544.0;
-    this->t_texts[2]->s_x = 0.6;
-    this->t_texts[2]->o_x = -1;
-    this->t_texts[2]->o_y = 1;
+    this->t_texts[2].x = 945 / 960.0;
+    this->t_texts[2].y = -1;
+    this->t_texts[2].s = 40 / 544.0;
+    this->t_texts[2].s_x = 0.6;
+    this->t_texts[2].o_x = -1;
+    this->t_texts[2].o_y = 1;
 
     this->a_darkness_music->play_track();
     this->a_static2->play_track();
     this->a_blip3->play_track();
-
-#ifdef __DEBUG__
-    SDL_Log("[TRCE] Loaded Menu state.\n");
-#endif
 }
 
 void States::Menu::draw(int w, int h)
@@ -65,7 +63,7 @@ void States::Menu::draw(int w, int h)
 
     this->o_background.draw();
     this->o_selector.draw();
-    for (auto index = 0; index < 3; index++) this->t_texts[index]->draw();
+    for (auto& text : this->t_texts) text.draw();
 
     if (!this->updates_disabled)
         this->appdata.o_cursor.draw(*Texture::default_shader);

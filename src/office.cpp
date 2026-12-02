@@ -5,7 +5,8 @@ using namespace Game;
 static SDL_FRect RECT_FREDDY_NOSE = SDL_FRect{.x = 500.0 / 960, .y = 165.0 / 544, .w = 30.0 / 960, .h = 30.0 / 544};
 
 States::Office::Office(StateManager& sm, uint8_t night)
-    : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_call(Objects::Office::Call(appdata)), o_fan(Objects::Office::Fan(appdata))
+    : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_call(Objects::Office::Call(appdata)),
+      o_fan(Objects::Office::Fan(appdata))
 {
     sm.states.erase(sm.states.begin());
 
@@ -15,13 +16,10 @@ States::Office::Office(StateManager& sm, uint8_t night)
     this->a_freddy_nose = AssetManager::get<Audio>("a_freddy_nose");
     this->a_freddy_nose->set_gain_track(0.75);
 
-    this->tr_office_view = std::make_shared<RenderTexture>(this->t_office->textures[0]->w, this->t_office->textures[0]->h);
+    this->tr_office_view =
+        std::make_shared<RenderTexture>(this->t_office->textures[0]->w, this->t_office->textures[0]->h);
 
     this->o_simulation = std::make_unique<Objects::Office::Simulation>(night);
-
-#ifdef __DEBUG__
-    SDL_Log("[TRCE] Loaded Office state.\n");
-#endif
 }
 
 void States::Office::draw(int w, int h)

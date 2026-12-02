@@ -1,4 +1,5 @@
 #include "objects/menu/manager.hpp"
+#include <SDL3/SDL_keycode.h>
 
 #include "newspaper.hpp"
 #include "nightloader.hpp"
@@ -6,55 +7,51 @@
 
 using namespace Game::Objects::Menu;
 
-Manager::Manager(VitaFNAF1Data& appdata) : appdata(appdata)
+Manager::Manager(VitaFNAF1Data& appdata)
+    : appdata(appdata), f_consolas(AssetManager::get<MTSDF::Font>("f_consolas")),
+      f_consolas_bold(AssetManager::get<MTSDF::Font>("f_consolas_bold")),
+      t_texts{
+          MTSDF::Text(this->f_consolas, "New Game"),
+          MTSDF::Text(this->f_consolas, "Continue"),
+      },
+      t_pointer(this->f_consolas, ">>"), t_night(this->f_consolas, "Night"),
+      t_night_count(this->f_consolas_bold, "1") // TODO: this shouldn't be hard-coded
 {
+    // Load audio.
     this->a_blip3 = AssetManager::get<Audio>("a_blip3");
-    this->f_consolas = AssetManager::get<MTSDF::Font>("f_consolas");
-    this->f_consolas_bold = AssetManager::get<MTSDF::Font>("f_consolas_bold");
 
-    this->t_texts[TEXT_NEW_GAME] = std::make_unique<MTSDF::Text>(this->f_consolas, "New Game");
-    this->t_texts[TEXT_NEW_GAME]->x = -700 / 960.0;
-    this->t_texts[TEXT_NEW_GAME]->y = -70 / 544.0;
-    this->t_texts[TEXT_NEW_GAME]->s = 79 / 544.0;
-    this->t_texts[TEXT_NEW_GAME]->s_x = 0.5;
+    // Set up the texts on screen.
+    for (auto& text : this->t_texts)
+    {
+        text.x = -700 / 960.0;
+        text.s = 79 / 544.0;
+        text.s_x = 0.5;
+    }
+    this->t_texts[TEXT_NEW_GAME].y = -70 / 544.0;
+    this->t_texts[TEXT_CONTINUE].y = -175 / 544.0;
 
-    this->t_texts[TEXT_CONTINUE] = std::make_unique<MTSDF::Text>(this->f_consolas, "Continue");
-    this->t_texts[TEXT_CONTINUE]->x = -700 / 960.0;
-    this->t_texts[TEXT_CONTINUE]->y = -175 / 544.0;
-    this->t_texts[TEXT_CONTINUE]->s = 79 / 544.0;
-    this->t_texts[TEXT_CONTINUE]->s_x = 0.5;
+    this->t_pointer.x = -800 / 960.0;
+    this->t_pointer.s = 79 / 544.0;
+    this->t_pointer.s_x = 0.5;
 
-    this->t_pointer = std::make_unique<MTSDF::Text>(this->f_consolas, ">>");
-    this->t_pointer->x = -800 / 960.0;
-    this->t_pointer->s = 79 / 544.0;
-    this->t_pointer->s_x = 0.5;
+    this->t_night.x = -680 / 960.0;
+    this->t_night.y = -240 / 544.0;
+    this->t_night.s = 40 / 544.0;
+    this->t_night.s_x = 0.6;
 
-    this->t_night = std::make_unique<MTSDF::Text>(this->f_consolas, "Night");
-    this->t_night->x = -680 / 960.0;
-    this->t_night->y = -240 / 544.0;
-    this->t_night->s = 40 / 544.0;
-    this->t_night->s_x = 0.6;
-
-    this->t_night_count = std::make_unique<MTSDF::Text>(this->f_consolas_bold, "1");
-    this->t_night_count->x = -545 / 960.0;
-    this->t_night_count->y = -240 / 544.0;
-    this->t_night_count->s = 40 / 544.0;
-    this->t_night_count->s_x = 0.6;
+    this->t_night_count.x = -545 / 960.0;
+    this->t_night_count.y = -240 / 544.0;
+    this->t_night_count.s = 40 / 544.0;
+    this->t_night_count.s_x = 0.6;
 }
 
 void Manager::update(void)
 {
-    auto set_index = [this](size_t index)
-    {
-        if (this->current != index)
-            this->a_blip3->play_audio();
-        this->current = index;
-    };
-
+    // Mouse controls.
     auto mouse = InputManager::get_mouse_data().get_coords_normalized();
     for (size_t index = 0; index < TEXT_COUNT; index++)
     {
-        const SDL_FRect text_box = this->t_texts[index]->get_bounding_box();
+        const SDL_FRect text_box = this->t_texts[index].get_bounding_box();
         if (SDL_PointInRectFloat(&mouse, &text_box))
         {
             this->appdata.o_cursor.type = CursorType::CURSOR_HIGHLIGHT;
@@ -68,14 +65,14 @@ void Manager::draw(void)
 {
     if (this->current > 0)
     {
-        this->t_pointer->y = this->t_texts[this->current - 1]->y + 5.0 / 544;
-        this->t_pointer->draw();
+        this->t_pointer.y = this->t_texts[this->current - 1].y + 5.0 / 544;
+        this->t_pointer.draw();
     }
 
     if (this->current == TEXT_CONTINUE + 1)
-        this->t_night->draw(), this->t_night_count->draw();
+        this->t_night.draw(), this->t_night_count.draw();
 
-    for (auto index = 0; index < TEXT_COUNT; index++) this->t_texts[index]->draw();
+    for (auto& text : this->t_texts) text.draw();
 }
 
 void Manager::event(SDL_Event& event, StateManager& sm)
@@ -90,19 +87,13 @@ void Manager::event(SDL_Event& event, StateManager& sm)
 
             case TEXT_CONTINUE:
                 PUSH_STATE(sm, Game::States::NightLoader, 1);
-                // TODO: goto night[nightcount]
+                // TODO: goto night[nightcount], not hard-coded
                 break;
         }
     };
 
-#if !defined(__psp2__)
-    auto set_index = [this](size_t index)
-    {
-        if (this->current != index)
-            this->a_blip3->play_audio();
-        this->current = index;
-    };
-#endif
+    const auto current = this->current - 1;
+    auto& currentText = this->t_texts[current];
 
     switch (event.type)
     {
@@ -112,25 +103,28 @@ void Manager::event(SDL_Event& event, StateManager& sm)
             if (event.key.repeat)
                 break;
 
-            if (this->current && InputManager::get_mouse_data().is_in_normalized_rect(this->t_texts[this->current - 1]->get_bounding_box()))
+            // Mouse position has priority.
+            auto mousePosition = InputManager::get_mouse_data();
+            if (this->current && mousePosition.is_in_normalized_rect(currentText.get_bounding_box()))
                 break;
 
+            // Keyboard input.
             switch (event.key.key)
             {
+                case SDLK_UP:
                 case SDLK_W:
                     if (this->current == 0)
                         set_index(TEXT_COUNT);
                     else
-                        set_index((this->current == TEXT_NEW_GAME + 1) ? (size_t)TEXT_COUNT : this->current - 1);
+                        set_index((this->current == TEXT_NEW_GAME + 1) ? (size_t)TEXT_COUNT : current);
                     break;
 
+                case SDLK_DOWN:
                 case SDLK_S:
-                    if (this->current == 0)
-                        set_index(1);
-                    else
-                        set_index((this->current == TEXT_COUNT) ? 1 : this->current + 1);
+                    set_index((this->current == TEXT_COUNT) ? 1 : this->current + 1);
                     break;
 
+                case SDLK_RETURN:
                 case SDLK_SPACE:
                     switch_night();
                     break;
@@ -140,12 +134,19 @@ void Manager::event(SDL_Event& event, StateManager& sm)
 #endif
         case SDL_EVENT_MOUSE_BUTTON_UP:
         {
-            if (this->current == 0)
+            if (current == 1)
                 break;
 
-            if (InputManager::get_mouse_data().is_in_normalized_rect(this->t_texts[this->current - 1]->get_bounding_box()))
+            if (InputManager::get_mouse_data().is_in_normalized_rect(currentText.get_bounding_box()))
                 switch_night();
         }
             // TODO: gamepad input for Vita / PC.
     }
 }
+
+void Manager::set_index(size_t index)
+{
+    if (this->current != index)
+        this->a_blip3->play_audio();
+    this->current = index;
+};

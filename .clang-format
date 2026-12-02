@@ -1,6 +1,6 @@
 Language: Cpp
 BasedOnStyle: LLVM
-ColumnLimit: 150
+ColumnLimit: 120
 
 # Includes.
 SortIncludes: true
@@ -25,11 +25,11 @@ BraceWrapping:
   AfterControlStatement: false
 
 # Arguments.
-BinPackArguments: true
-BinPackParameters: true
+BinPackArguments: false
+BinPackParameters: false
 BinPackLongBracedList: true
 Cpp11BracedListStyle: true
-AlignAfterOpenBracket: Align
+AlignAfterOpenBracket: DontAlign
 
 # Tabs.
 IndentWidth: 4
@@ -44,3 +44,5 @@ MacroBlockEnd: ""
 
 # Others
 PointerAlignment: Left
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtEOF: false

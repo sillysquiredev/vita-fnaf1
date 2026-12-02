@@ -2,8 +2,6 @@
 
 #include <nex.hpp>
 
-#include "objects/cursor.hpp"
-
 using namespace NEX::Prefabs;
 using namespace NEX::Core;
 using namespace NEX::GL;
@@ -15,8 +13,8 @@ namespace Game::States
         Main(StateManager&);
 
         uint8_t loaded_count = 0;
-        std::unique_ptr<MTSDF::Text> t_warning[3];
         std::shared_ptr<MTSDF::Font> f_tahoma;
+        MTSDF::Text t_warning[3];
 
         std::shared_ptr<Texture> tx_loader;
         Sprite spr_loader;

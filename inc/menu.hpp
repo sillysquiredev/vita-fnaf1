@@ -16,8 +16,9 @@ namespace Game::States
 
         Menu(StateManager&);
 
-        std::unique_ptr<MTSDF::Text> t_texts[3];
         std::shared_ptr<MTSDF::Font> f_consolas;
+        MTSDF::Text t_texts[3];
+
         std::shared_ptr<Audio> a_static2, a_darkness_music, a_blip3;
 
         Objects::Menu::Background o_background;

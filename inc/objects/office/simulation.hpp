@@ -39,7 +39,8 @@ namespace Game::Objects::Office
 
         uint8_t levels[ANIMATRONIC_COUNT];
 
-        uint8_t presets[6][ANIMATRONIC_COUNT] = {{0, 0, 0, 0}, {0, 3, 1, 1}, {1, 0, 5, 2}, {1, 2, 4, 6}, {3, 5, 7, 5}, {4, 10, 12, 16}};
+        uint8_t presets[6][ANIMATRONIC_COUNT] = {
+            {0, 0, 0, 0}, {0, 3, 1, 1}, {1, 0, 5, 2}, {1, 2, 4, 6}, {3, 5, 7, 5}, {4, 10, 12, 16}};
 
         Sprite spr_usage;
         std::shared_ptr<Shader> s_usage;
