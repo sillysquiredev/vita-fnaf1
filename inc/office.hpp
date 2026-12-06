@@ -2,6 +2,7 @@
 
 #include <nex.hpp>
 #include "appdata.hpp"
+#include "objects/office/tablet.hpp"
 
 using namespace NEX::Prefabs;
 using namespace NEX::Core;
@@ -28,6 +29,7 @@ namespace Game::States
 
         Objects::Office::Call o_call;
         Objects::Office::Fan o_fan;
+        Objects::Office::Tablet o_tablet;
         std::unique_ptr<Objects::Office::Simulation> o_simulation;
 
         virtual void draw(int w, int h) override;

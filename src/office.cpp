@@ -6,7 +6,8 @@ static SDL_FRect RECT_FREDDY_NOSE = SDL_FRect{.x = 500.0 / 960, .y = 165.0 / 544
 
 States::Office::Office(StateManager& sm, uint8_t night)
     : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_call(Objects::Office::Call(appdata)),
-      o_fan(Objects::Office::Fan(appdata))
+      o_fan(Objects::Office::Fan(appdata)),
+      o_tablet(Objects::Office::Tablet(appdata))
 {
     sm.states.erase(sm.states.begin());
 
@@ -41,8 +42,8 @@ void States::Office::draw(int w, int h)
     this->tr_office_view->activate(GL_TEXTURE0);
     this->spr_office_view.draw(*this->s_office);
 
+    this->o_tablet.draw();
     this->o_call.draw();
-
     this->o_simulation->draw();
 
     Texture::default_shader->use();

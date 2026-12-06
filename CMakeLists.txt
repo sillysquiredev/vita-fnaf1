@@ -26,6 +26,7 @@ set(
         "src/objects/menu/background.cpp"
         "src/objects/menu/manager.cpp"
         "src/objects/office/fan.cpp"
+        "src/objects/office/tablet.cpp"
         "src/objects/office/call.cpp"
         "src/objects/office/simulation.cpp"
 )
