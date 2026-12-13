@@ -65,12 +65,12 @@ void Tablet::update(double dt)
         if (this->t_tablet_flip.has_ticked())
         {
             this->spr_tablet_index += (this->state == TABLET_STATE_MOVING_DOWN) ? -1 : 1;
-            if (this->spr_tablet_index > 11)
+            if (this->spr_tablet_index >= 11)
                 this->state = TABLET_STATE_UP_HIDDEN;
             else if (this->spr_tablet_index < 0)
                 this->state = TABLET_STATE_DOWN_HIDDEN;
 
-            this->spr_tablet_index = std::clamp(this->spr_tablet_index, 0, 11);
+            this->spr_tablet_index = std::clamp(this->spr_tablet_index, 0, 10);
             this->t_tablet_flip.value = 0;
         }
     }

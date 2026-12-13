@@ -27,12 +27,13 @@ void States::Office::draw(int w, int h)
 {
     NEX::GL::clear_color(SDL_FColor{.r = 0.0f, .g = 0.0, .b = 0.0, .a = 1.0f});
 
+    Texture::default_shader->use();
+    Texture::default_shader->set_uniform("u_texture", 0);
+
     if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP &&
         this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP_HIDDEN)
     {
         this->tr_office_view->use();
-        Texture::default_shader->use();
-        Texture::default_shader->set_uniform("u_texture", 0);
         this->t_office->textures[0]->activate(GL_TEXTURE0);
         this->spr_office.draw(*Texture::default_shader);
         this->o_fan.draw();
