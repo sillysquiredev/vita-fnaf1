@@ -1,4 +1,5 @@
 #include "office.hpp"
+#include "objects/office/tablet.hpp"
 
 using namespace Game;
 
@@ -6,8 +7,7 @@ static SDL_FRect RECT_FREDDY_NOSE = SDL_FRect{.x = 500.0 / 960, .y = 165.0 / 544
 
 States::Office::Office(StateManager& sm, uint8_t night)
     : IState::IState(sm), appdata(sm.get_userdata<VitaFNAF1Data>()), o_call(Objects::Office::Call(appdata)),
-      o_fan(Objects::Office::Fan(appdata)),
-      o_tablet(Objects::Office::Tablet(appdata))
+      o_fan(Objects::Office::Fan(appdata)), o_tablet(Objects::Office::Tablet(appdata))
 {
     sm.states.erase(sm.states.begin());
 
@@ -42,9 +42,9 @@ void States::Office::draw(int w, int h)
     this->tr_office_view->activate(GL_TEXTURE0);
     this->spr_office_view.draw(*this->s_office);
 
-    this->o_tablet.draw();
-    this->o_call.draw();
     this->o_simulation->draw();
+    this->o_call.draw();
+    this->o_tablet.draw();
 
     Texture::default_shader->use();
     this->appdata.o_cursor.draw(*Texture::default_shader);
@@ -53,6 +53,14 @@ void States::Office::draw(int w, int h)
 void States::Office::update(double dt)
 {
     this->appdata.o_cursor.update();
+
+    this->o_fan.update(dt);
+
+    this->o_call.update(dt);
+    this->o_tablet.update(dt);
+
+    if(this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
+        return;
 
     auto m_data = InputManager::get_mouse_data().get_coords();
     if (m_data.x < 0.25)
@@ -72,14 +80,10 @@ void States::Office::update(double dt)
             this->appdata.o_cursor.type = Objects::CursorType::CURSOR_ARROW_RIGHT;
     }
 
-    this->o_fan.update(dt);
-
     auto mouse = InputManager::get_mouse_data().get_coords();
     mouse.x += u_view_offset * (1210 - 960) / 960.0;
     if (SDL_PointInRectFloat(&mouse, &RECT_FREDDY_NOSE))
         this->appdata.o_cursor.type = Objects::CursorType::CURSOR_MASCOT;
-
-    this->o_call.update(dt);
 }
 
 void States::Office::event(SDL_Event& event)
@@ -88,6 +92,9 @@ void States::Office::event(SDL_Event& event)
     {
         case SDL_EVENT_MOUSE_BUTTON_UP:
         {
+            if(this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
+                break;
+
             auto mouse = InputManager::get_mouse_data().get_coords();
             mouse.x += u_view_offset * (1210 - 960) / 960.0;
             if (SDL_PointInRectFloat(&mouse, &RECT_FREDDY_NOSE))

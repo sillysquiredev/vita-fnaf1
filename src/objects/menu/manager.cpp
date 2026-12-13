@@ -134,7 +134,7 @@ void Manager::event(SDL_Event& event, StateManager& sm)
 #endif
         case SDL_EVENT_MOUSE_BUTTON_UP:
         {
-            if (current == 1)
+            if (this->current == 0)
                 break;
 
             if (InputManager::get_mouse_data().is_in_normalized_rect(currentText.get_bounding_box()))

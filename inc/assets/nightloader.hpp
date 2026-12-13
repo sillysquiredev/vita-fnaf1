@@ -76,6 +76,21 @@ inline void queue_assets(uint8_t* count, int night)
     );
 
     (*count)++;
+    AssetManager::queue<TextureArray>("t_tablet_flip", std::vector<TextureConfig>{
+        TextureConfig{.path = "assets/images/night/office/tablet/01.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/02.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/03.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/04.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/05.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/06.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/07.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/08.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/09.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/10.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/office/tablet/11.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+    });
+
+    (*count)++;
     AssetManager::queue<Shader>("s_office",
         "assets/shaders/office/background.vert", "assets/shaders/office/background.frag"
     );
