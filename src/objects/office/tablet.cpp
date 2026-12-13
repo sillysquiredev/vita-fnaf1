@@ -3,7 +3,11 @@
 
 using namespace Game::Objects::Office;
 
-static SDL_FRect RECT_FLIP = {.x = -510.0 / 960, .y = -510.0 / 544, .w = 960.0 / 960, .h = 110.0 / 544};
+static SDL_FRect RECT_FLIP = {.x = -490.0 / 960, .y = -510.0 / 544, .w = 960.0 / 960, .h = 110.0 / 544};
+static SDL_FRect RECT_HOVER = {.x = RECT_FLIP.x - RECT_FLIP.w / 10,
+    .y = RECT_FLIP.y - RECT_FLIP.h / 10,
+    .w = RECT_FLIP.w * 1.2f,
+    .h = RECT_FLIP.h * 1.2f};
 static SDL_FRect FULL_RECT = {.x = -1.0, .y = -1.0, .w = 2.0, .h = 2.0};
 
 Tablet::Tablet(VitaFNAF1Data& appdata) : appdata(appdata)
@@ -22,7 +26,7 @@ void Tablet::draw(void)
     this->tx_flip->activate(GL_TEXTURE0);
     this->spr_flip.draw(*Texture::default_shader);
 
-    if(this->state == TABLET_STATE_MOVING_UP || this->state == TABLET_STATE_MOVING_DOWN)
+    if (this->state == TABLET_STATE_MOVING_UP || this->state == TABLET_STATE_MOVING_DOWN)
     {
         this->ta_tablet_flip.get()->textures[this->spr_tablet_index]->activate(GL_TEXTURE0);
         this->spr_full_flip.draw(*Texture::default_shader);
@@ -30,31 +34,40 @@ void Tablet::draw(void)
 }
 
 void Tablet::update(double dt)
-{ 
-    if (InputManager::get_mouse_data().is_in_normalized_rect(RECT_FLIP))
+{
+    auto mouse = InputManager::get_mouse_data();
+    if (mouse.is_in_normalized_rect(RECT_HOVER))
     {
-        if(this->state == TABLET_STATE_DOWN)
+        if (this->state == TABLET_STATE_DOWN || this->state == TABLET_STATE_UP)
+            this->appdata.o_cursor.type = Objects::CursorType::CURSOR_HIGHLIGHT;
+        else if (this->state == TABLET_STATE_MOVING_DOWN || this->state == TABLET_STATE_MOVING_UP)
+            this->appdata.o_cursor.type = Objects::CursorType::CURSOR_WAIT;
+    }
+
+    if (mouse.is_in_normalized_rect(RECT_FLIP))
+    {
+        if (this->state == TABLET_STATE_DOWN)
             this->state = TABLET_STATE_MOVING_UP;
-        else if(this->state == TABLET_STATE_UP)
+        else if (this->state == TABLET_STATE_UP)
             this->state = TABLET_STATE_MOVING_DOWN;
     }
     else
     {
-        if(this->state == TABLET_STATE_UP_HIDDEN)
+        if (this->state == TABLET_STATE_UP_HIDDEN)
             this->state = TABLET_STATE_UP;
-        if(this->state == TABLET_STATE_DOWN_HIDDEN)
+        if (this->state == TABLET_STATE_DOWN_HIDDEN)
             this->state = TABLET_STATE_DOWN;
     }
 
-    if(this->state == TABLET_STATE_MOVING_UP || this->state == TABLET_STATE_MOVING_DOWN)
+    if (this->state == TABLET_STATE_MOVING_UP || this->state == TABLET_STATE_MOVING_DOWN)
     {
         this->t_tablet_flip.update(dt);
-        if(this->t_tablet_flip.has_ticked())
+        if (this->t_tablet_flip.has_ticked())
         {
             this->spr_tablet_index += (this->state == TABLET_STATE_MOVING_DOWN) ? -1 : 1;
-            if(this->spr_tablet_index > 11)
+            if (this->spr_tablet_index > 11)
                 this->state = TABLET_STATE_UP_HIDDEN;
-            else if(this->spr_tablet_index < 0)
+            else if (this->spr_tablet_index < 0)
                 this->state = TABLET_STATE_DOWN_HIDDEN;
 
             this->spr_tablet_index = std::clamp(this->spr_tablet_index, 0, 11);

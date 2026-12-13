@@ -15,12 +15,13 @@ namespace Game::Objects::Office
         VitaFNAF1Data& appdata;
         std::shared_ptr<TextureArray> ta_tablet_flip;
         int spr_tablet_index = 0;
-        Timer t_tablet_flip = Timer(1.0 / 22);
+        Timer t_tablet_flip = Timer(1.0 / 60);
 
         std::shared_ptr<Texture> tx_flip;
         Sprite spr_flip, spr_full_flip;
 
-        typedef enum {
+        typedef enum
+        {
             TABLET_STATE_DOWN = 0,
             TABLET_STATE_MOVING_UP,
             TABLET_STATE_UP,

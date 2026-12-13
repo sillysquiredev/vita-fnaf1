@@ -26,21 +26,26 @@ States::Office::Office(StateManager& sm, uint8_t night)
 void States::Office::draw(int w, int h)
 {
     NEX::GL::clear_color(SDL_FColor{.r = 0.0f, .g = 0.0, .b = 0.0, .a = 1.0f});
-    this->tr_office_view->use();
-    Texture::default_shader->use();
-    Texture::default_shader->set_uniform("u_texture", 0);
-    this->t_office->textures[0]->activate(GL_TEXTURE0);
-    this->spr_office.draw(*Texture::default_shader);
-    this->o_fan.draw();
-    this->tr_office_view->unuse();
 
-    NEX::GL::set_view_letterbox({w, h}, {960, 544});
+    if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP &&
+        this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP_HIDDEN)
+    {
+        this->tr_office_view->use();
+        Texture::default_shader->use();
+        Texture::default_shader->set_uniform("u_texture", 0);
+        this->t_office->textures[0]->activate(GL_TEXTURE0);
+        this->spr_office.draw(*Texture::default_shader);
+        this->o_fan.draw();
+        this->tr_office_view->unuse();
 
-    this->s_office->use();
-    this->s_office->set_uniform("u_texture", 0);
-    this->s_office->set_uniform("u_view_offset", this->u_view_offset);
-    this->tr_office_view->activate(GL_TEXTURE0);
-    this->spr_office_view.draw(*this->s_office);
+        NEX::GL::set_view_letterbox({w, h}, {960, 544});
+
+        this->s_office->use();
+        this->s_office->set_uniform("u_texture", 0);
+        this->s_office->set_uniform("u_view_offset", this->u_view_offset);
+        this->tr_office_view->activate(GL_TEXTURE0);
+        this->spr_office_view.draw(*this->s_office);
+    }
 
     this->o_simulation->draw();
     this->o_call.draw();
@@ -59,7 +64,10 @@ void States::Office::update(double dt)
     this->o_call.update(dt);
     this->o_tablet.update(dt);
 
-    if(this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
+    if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
+        return;
+
+    if (this->appdata.o_cursor.type != Objects::CursorType::CURSOR_NORMAL)
         return;
 
     auto m_data = InputManager::get_mouse_data().get_coords();
@@ -92,7 +100,7 @@ void States::Office::event(SDL_Event& event)
     {
         case SDL_EVENT_MOUSE_BUTTON_UP:
         {
-            if(this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
+            if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_DOWN)
                 break;
 
             auto mouse = InputManager::get_mouse_data().get_coords();
