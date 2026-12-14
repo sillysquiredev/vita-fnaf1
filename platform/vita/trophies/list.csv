@@ -1,0 +1,13 @@
+id,type,hidden,name,detail,image
+000,P,no,Employee of the Week,It's you!,TROP000.PNG
+001,B,no,One Night at Freddy's,Survive the first night.,TROP001.PNG
+002,B,no,Two Nights at Freddy's,Survive the second night.,TROP002.PNG
+003,B,no,Three Nights at Freddy's,Survive the third night.,TROP003.PNG
+004,B,no,Four Nights at Freddy's,Survive the fourth night.,TROP004.PNG
+005,S,no,Five Nights at Freddy's,Survive the last night.,TROP005.PNG
+006,S,yes,Weekend shift?,Survive the sixth night.,TROP006.PNG
+007,G,yes,The King of FNAF,Complete the 20/20/20/20 mode.,TROP007.PNG
+008,B,yes,Was that the bite of '87?,Find the secret code.,TROP008.PNG
+009,B,yes,Honk!,Click on Freddy's nose in the office.,TROP009.PNG
+010,S,yes,Lucky!,Survive a night with no power left.,TROP010.PNG
+011,B,yes,You're fired!,Get jumpscared.,TROP011.PNG

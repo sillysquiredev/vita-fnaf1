@@ -3,6 +3,7 @@
 .DEFAULT_GOAL := _bruh
 
 TARGET = app
+VITA_TROPHY_ID = FNAF00001
 VITA_APP_ID = VITAFNAF1
 
 _bruh:
@@ -13,6 +14,7 @@ co: c
 
 c:
 	@cmake -E remove vgcore.*
+	@cmake -E remove_directory platform/vita/sce_sys/trophy && echo "[INFO]: Removed Vita trophies."
 	@cmake -E remove_directory build && echo "[INFO]: Removed build directory."
 	@cmake -E remove_directory .cache && echo "[INFO]: Removed .cache directory."
 
@@ -46,12 +48,21 @@ bwr:
 	@cmake --build build --config Release -j $(shell powershell -Command "[Environment]::ProcessorCount")
 	@cmake --install build --prefix out
 
-bvd:
+bvt:
+	@python3 ./platform/vita/trophies/build_trophies.py \
+		./platform/vita/trophies/list.csv \
+		./platform/vita/trophies \
+		FNAF00001 \
+		./platform/vita/sce_sys/trophy/FNAF00001_00/TROPHY.TRP \
+		"Five Nights at Freddy's" \
+		"Trophies for Five Nights at Freddy's."
+
+bvd: bvt
 	@cmake -B build -S . --preset vita-debug
 	@cmake --build build -j$${nproc}
 	@cmake -E copy ./build/app.vpk ./out/vpk/app.vpk
 
-bvr:
+bvr: bvt
 	@cmake -B build -S . --preset vita-release
 	@cmake --build build -j$${nproc}
 	@cmake -E copy ./build/app.vpk ./out/vpk/app.vpk
@@ -90,6 +101,9 @@ sv:
 
 sve:
 	@curl -T ./build/${TARGET}.self.out ftp://$(VITA_ADDR):1337/ux0:/app/${VITA_APP_ID}/eboot.bin
+
+svt:
+	@curl --ftp-create-dirs -T ./platform/vita/sce_sys/trophy/${VITA_TROPHY_ID}_00/TROPHY.TRP ftp://$(VITA_ADDR):1337/ux0:/app/${VITA_APP_ID}/sce_sys/trophy/${VITA_TROPHY_ID}_00/TROPHY.TRP
 
 lv:
 	@nc -kl 9997

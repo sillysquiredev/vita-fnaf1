@@ -1,4 +1,5 @@
 #include "office.hpp"
+#include "nex/core/trophies.hpp"
 #include "objects/office/tablet.hpp"
 
 using namespace Game;
@@ -107,7 +108,11 @@ void States::Office::event(SDL_Event& event)
             auto mouse = InputManager::get_mouse_data().get_coords();
             mouse.x += u_view_offset * (1210 - 960) / 960.0;
             if (SDL_PointInRectFloat(&mouse, &RECT_FREDDY_NOSE))
+            {
                 this->a_freddy_nose->play_track();
+                if(!NEX::Core::TrophyHandler::is_unlocked(Trophy::Honk))
+                    NEX::Core::TrophyHandler::unlock(Trophy::Honk);
+            }
             break;
         }
     }

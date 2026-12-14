@@ -71,16 +71,14 @@
         "name": "unix-workflow-debug",
         "inherits": "unix-base",
         "cacheVariables": {
-          "CMAKE_BUILD_TYPE": "Debug",
-          "TOMLPLUSPLUS_VENDORED": "ON"
+          "CMAKE_BUILD_TYPE": "Debug"
         }
       },
       {
         "name": "unix-workflow-release",
         "inherits": "unix-base",
         "cacheVariables": {
-          "CMAKE_BUILD_TYPE": "Release",
-          "TOMLPLUSPLUS_VENDORED": "ON"
+          "CMAKE_BUILD_TYPE": "Release"
         }
       },
       {
@@ -88,8 +86,7 @@
         "generator": "Unix Makefiles",
         "binaryDir": "${sourceDir}/build",
         "cacheVariables": {
-          "NEX_BUILD_PLATFORM": "VITA",
-          "TOMLPLUSPLUS_VENDORED": "ON"
+          "NEX_BUILD_PLATFORM": "VITA"
         }
       },
       {
@@ -113,8 +110,7 @@
         "cacheVariables": {
           "NEX_BUILD_PLATFORM": "WEB",
           "SDL3_VENDORED": "ON",
-          "SDL3_MIXER_VENDORED": "ON",
-          "TOMLPLUSPLUS_VENDORED": "ON"
+          "SDL3_MIXER_VENDORED": "ON"
         }
       },
       {

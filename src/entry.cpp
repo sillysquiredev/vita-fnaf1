@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <nex.hpp>
 
 #include "appdata.hpp"
@@ -90,6 +91,8 @@ int main(int argc, char* argv[])
 {
     UNUSED(argc);
     UNUSED(argv);
+
+    NEX::Core::TrophyHandler::init();
 
     AppState status;
     status.window.use();

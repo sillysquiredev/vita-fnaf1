@@ -69,4 +69,5 @@ target_link_libraries(
 	PUBLIC
 		nex
 )
+
 include("lib/nexgl/cmake/app_post.cmake")
