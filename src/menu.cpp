@@ -33,23 +33,23 @@ States::Menu::Menu(StateManager& sm)
     this->a_darkness_music = AssetManager::get<Audio>("a_darkness_music");
     this->a_blip3 = AssetManager::get<Audio>("a_blip3");
 
-    this->t_texts[0].x = -700 / 960.0;
-    this->t_texts[0].y = 420 / 544.0;
-    this->t_texts[0].s = 79 / 544.0;
-    this->t_texts[0].s_x = 0.5;
+    this->t_texts[0].pos.x = -700 / 960.0;
+    this->t_texts[0].pos.y = 420 / 544.0;
+    this->t_texts[0].size = 79 / 544.0;
+    this->t_texts[0].scale.x = 0.5;
 
-    this->t_texts[1].x = -945 / 960.0;
-    this->t_texts[1].y = -1;
-    this->t_texts[1].s = 40 / 544.0;
-    this->t_texts[1].s_x = 0.6;
-    this->t_texts[1].o_y = 1;
+    this->t_texts[1].pos.x = -945 / 960.0;
+    this->t_texts[1].pos.y = -1;
+    this->t_texts[1].size = 40 / 544.0;
+    this->t_texts[1].scale.x = 0.6;
+    this->t_texts[1].off.y = 1;
 
-    this->t_texts[2].x = 945 / 960.0;
-    this->t_texts[2].y = -1;
-    this->t_texts[2].s = 40 / 544.0;
-    this->t_texts[2].s_x = 0.6;
-    this->t_texts[2].o_x = -1;
-    this->t_texts[2].o_y = 1;
+    this->t_texts[2].pos.x = 945 / 960.0;
+    this->t_texts[2].pos.y = -1;
+    this->t_texts[2].size = 40 / 544.0;
+    this->t_texts[2].scale.x = 0.6;
+    this->t_texts[2].off.x = -1;
+    this->t_texts[2].off.y = 1;
 
     this->a_darkness_music->play_track();
     this->a_static2->play_track();

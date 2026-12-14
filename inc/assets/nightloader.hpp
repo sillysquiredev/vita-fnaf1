@@ -91,6 +91,12 @@ inline void queue_assets(uint8_t* count, int night)
     });
 
     (*count)++;
+    AssetManager::queue<TextureArray>("t_tablet_map", std::vector<TextureConfig>{
+        TextureConfig{.path = "assets/images/night/map/01.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+        TextureConfig{.path = "assets/images/night/map/02.png", .min_filter = GL_LINEAR, .mag_filter = GL_LINEAR},
+    });
+
+    (*count)++;
     AssetManager::queue<Shader>("s_office",
         "assets/shaders/office/background.vert", "assets/shaders/office/background.frag"
     );

@@ -19,11 +19,11 @@ States::NightLoader::NightLoader(StateManager& sm, int night) : IState::IState(s
     this->spr_loader.refresh_from_rect(RECT_LOADER);
 
     this->t_night[0] = std::make_unique<MTSDF::Text>(this->f_lcdsolid, "12:00 AM");
-    this->t_night[0]->x = 0;
-    this->t_night[0]->y = 105 / 544.0;
-    this->t_night[0]->s = 70.0 / 544;
-    this->t_night[0]->o_x = -0.5;
-    this->t_night[0]->s_x = 0.6;
+    this->t_night[0]->pos.x = 0;
+    this->t_night[0]->pos.y = 105 / 544.0;
+    this->t_night[0]->size = 70.0 / 544;
+    this->t_night[0]->off.x = -0.5;
+    this->t_night[0]->scale.x = 0.6;
 
     std::string result = " Night";
     if (night == 1)
@@ -36,11 +36,11 @@ States::NightLoader::NightLoader(StateManager& sm, int night) : IState::IState(s
         result = std::to_string(night) + "th" + result;
 
     this->t_night[1] = std::make_unique<MTSDF::Text>(this->f_lcdsolid, result);
-    this->t_night[1]->x = 0;
-    this->t_night[1]->y = -35 / 544.0;
-    this->t_night[1]->s = 70.0 / 544;
-    this->t_night[1]->o_x = -0.5;
-    this->t_night[1]->s_x = 0.6;
+    this->t_night[1]->pos.x = 0;
+    this->t_night[1]->pos.y = -35 / 544.0;
+    this->t_night[1]->size = 70.0 / 544;
+    this->t_night[1]->off.x = -0.5;
+    this->t_night[1]->scale.x = 0.6;
 
     queue_assets(&this->loaded_count, night);
 

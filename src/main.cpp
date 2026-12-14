@@ -19,14 +19,14 @@ States::Main::Main(StateManager& sm)
     /// Fix text positions on the screen.
     for (auto& text : this->t_warning)
     {
-        text.x = 0;
-        text.o_x = -0.5;
-        text.s = 45 / 544.0;
-        text.s_x = 0.6;
+        text.pos.x = 0;
+        text.off.x = -0.5;
+        text.size = 45 / 544.0;
+        text.scale.x = 0.6;
     }
-    this->t_warning[0].y = 90 / 544.0;
-    this->t_warning[1].y = 0 / 544.0;
-    this->t_warning[2].y = -55 / 544.0;
+    this->t_warning[0].pos.y = 90 / 544.0;
+    this->t_warning[1].pos.y = 0 / 544.0;
+    this->t_warning[2].pos.y = -55 / 544.0;
 
     // Bottom right loader sprite.
     this->tx_loader = AssetManager::ensure_loaded<Texture>("t_loader",

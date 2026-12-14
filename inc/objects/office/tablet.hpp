@@ -13,12 +13,12 @@ namespace Game::Objects::Office
     struct Tablet
     {
         VitaFNAF1Data& appdata;
-        std::shared_ptr<TextureArray> ta_tablet_flip;
-        int spr_tablet_index = 0;
-        Timer t_tablet_flip = Timer(1.0 / 60);
+        std::shared_ptr<TextureArray> ta_tablet_flip, ta_map;
+        int spr_tablet_index = 0, spr_map_index = 0;
+        Timer t_tablet_flip = Timer(1.0 / 60), t_map_flick = Timer(1.0);
 
         std::shared_ptr<Texture> tx_flip;
-        Sprite spr_flip, spr_full_flip;
+        Sprite spr_flip, spr_full, spr_map;
 
         typedef enum
         {

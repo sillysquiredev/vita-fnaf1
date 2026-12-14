@@ -23,26 +23,26 @@ Manager::Manager(VitaFNAF1Data& appdata)
     // Set up the texts on screen.
     for (auto& text : this->t_texts)
     {
-        text.x = -700 / 960.0;
-        text.s = 79 / 544.0;
-        text.s_x = 0.5;
+        text.pos.x = -700 / 960.0;
+        text.size = 79 / 544.0;
+        text.scale.x = 0.5;
     }
-    this->t_texts[TEXT_NEW_GAME].y = -70 / 544.0;
-    this->t_texts[TEXT_CONTINUE].y = -175 / 544.0;
+    this->t_texts[TEXT_NEW_GAME].pos.y = -70 / 544.0;
+    this->t_texts[TEXT_CONTINUE].pos.y = -175 / 544.0;
 
-    this->t_pointer.x = -800 / 960.0;
-    this->t_pointer.s = 79 / 544.0;
-    this->t_pointer.s_x = 0.5;
+    this->t_pointer.pos.x = -800 / 960.0;
+    this->t_pointer.size = 79 / 544.0;
+    this->t_pointer.scale.x = 0.5;
 
-    this->t_night.x = -680 / 960.0;
-    this->t_night.y = -240 / 544.0;
-    this->t_night.s = 40 / 544.0;
-    this->t_night.s_x = 0.6;
+    this->t_night.pos.x = -680 / 960.0;
+    this->t_night.pos.y = -240 / 544.0;
+    this->t_night.size = 40 / 544.0;
+    this->t_night.scale.x = 0.6;
 
-    this->t_night_count.x = -545 / 960.0;
-    this->t_night_count.y = -240 / 544.0;
-    this->t_night_count.s = 40 / 544.0;
-    this->t_night_count.s_x = 0.6;
+    this->t_night_count.pos.x = -545 / 960.0;
+    this->t_night_count.pos.y = -240 / 544.0;
+    this->t_night_count.size = 40 / 544.0;
+    this->t_night_count.scale.x = 0.6;
 }
 
 void Manager::update(void)
@@ -65,7 +65,7 @@ void Manager::draw(void)
 {
     if (this->current > 0)
     {
-        this->t_pointer.y = this->t_texts[this->current - 1].y + 5.0 / 544;
+        this->t_pointer.pos.y = this->t_texts[this->current - 1].pos.y + 5.0 / 544;
         this->t_pointer.draw();
     }
 

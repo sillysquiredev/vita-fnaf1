@@ -39,9 +39,13 @@ void States::Office::draw(int w, int h)
         this->spr_office.draw(*Texture::default_shader);
         this->o_fan.draw();
         this->tr_office_view->unuse();
+    }
 
-        NEX::GL::set_view_letterbox({w, h}, {960, 544});
+    NEX::GL::set_view_letterbox({w, h}, {960, 544});
 
+    if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP &&
+        this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP_HIDDEN)  
+    {
         this->s_office->use();
         this->s_office->set_uniform("u_texture", 0);
         this->s_office->set_uniform("u_view_offset", this->u_view_offset);
@@ -110,7 +114,7 @@ void States::Office::event(SDL_Event& event)
             if (SDL_PointInRectFloat(&mouse, &RECT_FREDDY_NOSE))
             {
                 this->a_freddy_nose->play_track();
-                if(!NEX::Core::TrophyHandler::is_unlocked(Trophy::Honk))
+                if (!NEX::Core::TrophyHandler::is_unlocked(Trophy::Honk))
                     NEX::Core::TrophyHandler::unlock(Trophy::Honk);
             }
             break;

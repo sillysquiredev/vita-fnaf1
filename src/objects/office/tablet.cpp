@@ -3,19 +3,22 @@
 
 using namespace Game::Objects::Office;
 
-static SDL_FRect RECT_FLIP = {.x = -490.0 / 960, .y = -510.0 / 544, .w = 960.0 / 960, .h = 110.0 / 544};
-static SDL_FRect RECT_HOVER = {.x = RECT_FLIP.x - RECT_FLIP.w / 10,
-    .y = RECT_FLIP.y - RECT_FLIP.h / 10,
-    .w = RECT_FLIP.w * 1.2f,
-    .h = RECT_FLIP.h * 1.2f};
+static SDL_FRect RECT_FLIP = {.x = -520.0 / 960, .y = -510.0 / 544, .w = 860.0 / 960, .h = 100.0 / 544};
+static SDL_FRect RECT_HOVER = {.x = RECT_FLIP.x - RECT_FLIP.w / 20,
+    .y = RECT_FLIP.y - RECT_FLIP.h / 5,
+    .w = RECT_FLIP.w * 1.10f,
+    .h = RECT_FLIP.h * 1.4f};
+static SDL_FRect MAP_RECT = {.x = 306.0 / 960, .y = -510.0 / 544, .w = 600.0 / 960, .h = 600.0 / 544};
 static SDL_FRect FULL_RECT = {.x = -1.0, .y = -1.0, .w = 2.0, .h = 2.0};
 
 Tablet::Tablet(VitaFNAF1Data& appdata) : appdata(appdata)
 {
     this->ta_tablet_flip = AssetManager::get<TextureArray>("t_tablet_flip");
+    this->ta_map = AssetManager::get<TextureArray>("t_tablet_map");
     this->tx_flip = AssetManager::get<Texture>("t_camera_flip");
     this->spr_flip.refresh_from_rect(RECT_FLIP);
-    this->spr_full_flip.refresh_from_rect(FULL_RECT);
+    this->spr_full.refresh_from_rect(FULL_RECT);
+    this->spr_map.refresh_from_rect(MAP_RECT);
 }
 
 void Tablet::draw(void)
@@ -29,7 +32,13 @@ void Tablet::draw(void)
     if (this->state == TABLET_STATE_MOVING_UP || this->state == TABLET_STATE_MOVING_DOWN)
     {
         this->ta_tablet_flip.get()->textures[this->spr_tablet_index]->activate(GL_TEXTURE0);
-        this->spr_full_flip.draw(*Texture::default_shader);
+        this->spr_full.draw(*Texture::default_shader);
+    }
+
+    if (this->state == TABLET_STATE_UP)
+    {
+        this->ta_map.get()->textures[this->spr_map_index]->activate(GL_TEXTURE0);
+        this->spr_map.draw(*Texture::default_shader);
     }
 }
 
@@ -74,4 +83,8 @@ void Tablet::update(double dt)
             this->t_tablet_flip.value = 0;
         }
     }
+
+    this->t_map_flick.update(dt);
+    if(this->t_map_flick.has_ticked())
+        this->spr_map_index = (this->spr_map_index + 1) % this->ta_map->textures.size();
 }
