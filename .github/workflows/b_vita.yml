@@ -18,6 +18,7 @@ jobs:
         run: |
             sudo apt-get update
             sudo apt-get install build-essential git make pkg-config cmake ninja-build fakeroot cmake-data texinfo libtool-bin libarchive-tools xutils-dev
+            pip install pillow
         
       - name: Install VDPM
         run: |
