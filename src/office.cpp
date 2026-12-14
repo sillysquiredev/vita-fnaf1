@@ -44,7 +44,7 @@ void States::Office::draw(int w, int h)
     NEX::GL::set_view_letterbox({w, h}, {960, 544});
 
     if (this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP &&
-        this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP_HIDDEN)  
+        this->o_tablet.state != Objects::Office::Tablet::TABLET_STATE_UP_HIDDEN)
     {
         this->s_office->use();
         this->s_office->set_uniform("u_texture", 0);

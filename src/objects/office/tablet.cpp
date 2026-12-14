@@ -85,6 +85,6 @@ void Tablet::update(double dt)
     }
 
     this->t_map_flick.update(dt);
-    if(this->t_map_flick.has_ticked())
+    if (this->t_map_flick.has_ticked())
         this->spr_map_index = (this->spr_map_index + 1) % this->ta_map->textures.size();
 }
