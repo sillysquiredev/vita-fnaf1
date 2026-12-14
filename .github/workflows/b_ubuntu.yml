@@ -20,6 +20,7 @@ jobs:
           sudo apt-get install build-essential git make cmake \
           libsdl3-dev libflac-dev libvorbis-dev libogg-dev libopus-dev \
           libmpg123-dev libfluidsynth-dev
+          pip install pillow
 
       - name: Build SDL3_mixer
         run: |
